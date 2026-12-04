@@ -31,6 +31,10 @@ const pillars = [
 const allNews = (await getCollection("aktualnosci", ({ id }) => id !== "__empty")).sort(
   (a, b) => b.data.data.getTime() - a.data.data.getTime(),
 );
+
+const partners = (await getCollection("partnerzy", ({ id }) => id !== "__empty")).sort(
+  (a, b) => a.data.kolejnosc - b.data.kolejnosc,
+);
 ---
 
 <Base description={description}>
@@ -129,18 +133,31 @@ const allNews = (await getCollection("aktualnosci", ({ id }) => id !== "__empty"
 
   {allNews.length > 0 && (
     <>
-    <section class="section home-news" aria-labelledby="home-news-title">
-      <div class="container">
-        <p class="eyebrow">Aktualności</p>
-        <h2 id="home-news-title">Najnowsze informacje z projektu</h2>
-        <NewsCarousel entries={allNews} />
-        <div class="section-action">
-          <Button href="aktualnosci/" variant="text">Wszystkie aktualności <span aria-hidden="true">→</span></Button>
+      <section class="section home-news" aria-labelledby="home-news-title">
+        <div class="container">
+          <p class="eyebrow">Aktualności</p>
+          <h2 id="home-news-title">Najnowsze informacje z projektu</h2>
+          <NewsCarousel entries={allNews} />
+          <div class="section-action">
+            <Button href="aktualnosci/" variant="text">
+              Wszystkie aktualności <span aria-hidden="true">→</span>
+            </Button>
+          </div>
         </div>
-      </div>
-    </section>
-    <NewsDialogs entries={allNews} />
+      </section>
+
+      <NewsDialogs entries={allNews} />
     </>
+  )}
+
+  {partners.length > 0 && (
+    <PartnerStrip
+      partners={partners.map((entry) => ({
+        name: entry.data.nazwa,
+        logo: entry.data.logo,
+        url: entry.data.url,
+      }))}
+    />
   )}
 
 </Base>
