@@ -1,6 +1,6 @@
 ---
 tytul: Współpraca uczelni z biznesem – Polska na tle Unii Europejskiej
-data: 2026-12-18
+data: 2026-12-15
 lead: >-
   Jak na tle innych państw Unii Europejskiej wypada Polska pod względem
   współpracy uczelni z przedsiębiorstwami? W których obszarach najlepiej
